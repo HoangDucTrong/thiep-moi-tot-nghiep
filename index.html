@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Mời Lễ Tốt Nghiệp — Hoàng Đức Trọng (HCMUTE)</title>
+    <meta name="description" content="Trân trọng kính mời bạn đến chung vui Lễ Tốt Nghiệp Đại học của Hoàng Đức Trọng — Ngành Công nghệ Kỹ thuật Điện tử - Viễn thông, Trường Đại học Công nghệ Kỹ thuật TP.HCM (Khóa 2022–2026)." />
+    <meta property="og:title" content="Thiệp Mời Lễ Tốt Nghiệp — Hoàng Đức Trọng" />
+    <meta property="og:description" content="09:00 Sáng · Thứ Sáu 08/01/2027 · Trường ĐH Công nghệ Kỹ thuật TP.HCM (01 Võ Văn Ngân, TP. Thủ Đức)" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- MÀN HÌNH MỞ THIỆP: tấm vé giấy kraft -->
+    <div class="envelope-gate" id="envelope-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="envelope-card">
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+        </div>
+        <p class="envelope-kicker">★ Thư mời tốt nghiệp ★</p>
+        <h1 class="envelope-title" id="gate-title">Hoàng Đức Trọng</h1>
+        <p class="envelope-subtitle" id="gate-subtitle">Trường Đại học Công nghệ Kỹ thuật TP.HCM</p>
+        <div class="envelope-meta" id="gate-meta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+          <span>09:00 Sáng · Thứ Sáu, 08.01.2027</span>
+        </div>
+        <div class="envelope-actions">
+          <button type="button" class="btn-open-primary" id="btn-open-with-music">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+            <span>Mở thiệp &amp; Bật nhạc</span>
+          </button>
+          <button type="button" class="btn-open-silent" id="btn-open-silent">Mở thiệp không bật nhạc</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-shell" id="top">
+      <header class="top-nav" aria-label="Điều hướng thiệp mời">
+        <a href="#top" class="nav-brand"><span class="nav-brand-dot" aria-hidden="true">ĐT</span><span id="nav-brand-text">Tốt nghiệp 2026</span></a>
+        <nav class="nav-links">
+          <a href="#countdown">Đếm ngược</a>
+          <a href="#loi-moi">Lời mời</a>
+          <a href="#so-do">Sơ đồ</a>
+          <a href="#dia-diem">Liên hệ</a>
+        </nav>
+      </header>
+
+      <main>
+        <!-- HERO -->
+        <section class="hero reveal is-visible" aria-label="Thông tin chính lễ tốt nghiệp">
+          <div class="hero-grid">
+            <div class="polaroid-wrap">
+              <figure class="polaroid-card">
+                <div class="washi-tape" aria-hidden="true"></div>
+                <div class="polaroid-frame"><img id="hero-photo" src="assets/anh-truong-hcmute.png" alt="Toà nhà Trường Đại học Công nghệ Kỹ thuật TP.HCM" /></div>
+                <figcaption class="polaroid-caption" id="hero-caption">Thanh xuân HCMUTE · 2022 – 2026</figcaption>
+                <div class="floating-stamp" aria-hidden="true"><span>HCMUTE</span><strong>2026</strong><span>22–26</span></div>
+              </figure>
+            </div>
+
+            <div class="hero-content">
+              <div class="hero-badge" id="hero-badge"><span>Lễ Tốt Nghiệp Đại Học · Khóa 2022 – 2026</span></div>
+              <p class="hero-script">Thân mời bạn đến chung vui lễ tốt nghiệp của</p>
+              <h2 class="hero-name" id="hero-name"><mark>Hoàng Đức Trọng</mark></h2>
+              <p class="hero-major" id="hero-major"></p>
+
+              <div class="hero-highlights">
+                <div class="highlight-pill"><span class="highlight-label">Ngày tổ chức</span><span class="highlight-value" id="hero-date">—</span></div>
+                <div class="highlight-pill"><span class="highlight-label">Thời gian</span><span class="highlight-value" id="hero-time">—</span></div>
+                <div class="highlight-pill highlight-pill--full"><span class="highlight-label">Địa điểm</span><span class="highlight-value" id="hero-venue">—</span></div>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#so-do" class="btn btn-primary"><span>Xem sơ đồ &amp; đường đi</span></a>
+                <a href="#" id="btn-google-calendar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>Lưu vào Lịch</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ĐẾM NGƯỢC -->
+        <section class="section reveal" id="countdown" aria-label="Đếm ngược đến ngày lễ">
+          <div class="countdown-card">
+            <div class="section-header">
+              <span class="section-kicker">Đếm ngược khoảnh khắc đáng nhớ</span>
+              <h2 class="section-title">Cùng chờ đến ngày chung vui</h2>
+              <p class="section-desc" id="countdown-date-desc"></p>
+            </div>
+            <div class="countdown-grid" role="timer" aria-live="polite">
+              <div class="countdown-box"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">Ngày</span></div>
+              <div class="countdown-box"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">Giờ</span></div>
+              <div class="countdown-box"><span class="countdown-num" id="cd-minutes">00</span><span class="countdown-label">Phút</span></div>
+              <div class="countdown-box"><span class="countdown-num" id="cd-seconds">00</span><span class="countdown-label">Giây</span></div>
+            </div>
+            <p class="countdown-status" id="countdown-status">Hẹn gặp bạn tại <strong>sân trường HCMUTE</strong>!</p>
+          </div>
+        </section>
+
+        <!-- LỜI MỜI -->
+        <section class="section reveal" id="loi-moi" aria-label="Lời mời từ Hoàng Đức Trọng">
+          <div class="letter-card">
+            <div class="paperclip" aria-hidden="true"></div>
+            <div class="letter-inner">
+              <div class="letter-postmark"><span>Thủ Đức · 2026 · HCMUTE</span></div>
+              <h2 class="letter-greeting" id="letter-greeting"></h2>
+              <div class="letter-body" id="letter-body"></div>
+              <div class="letter-footer">
+                <div>
+                  <p class="letter-closing" id="letter-closing"></p>
+                  <p class="letter-signature" id="letter-signature"></p>
+                </div>
+                <button type="button" class="btn btn-secondary" id="btn-download-ics"><span>Tải lịch hẹn (.ics)</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="keepsake-banner"><img id="keepsake-photo" src="assets/campus-memory.jpg" alt="Góc kỷ niệm thời sinh viên" loading="lazy" /></div>
+
+          <div class="milestone-strip">
+            <div class="milestone-pill"><strong>2022</strong><span>Khởi đầu hành trình HCMUTE</span></div>
+            <div class="milestone-pill"><strong>Điện tử - Viễn thông</strong><span>Những mùa đồ án &amp; đam mê</span></div>
+            <div class="milestone-pill"><strong>2026</strong><span>Chạm vạch đích rực rỡ</span></div>
+          </div>
+        </section>
+
+        <!-- SƠ ĐỒ TRƯỜNG -->
+        <section class="section reveal" id="so-do" aria-label="Sơ đồ trường chỉ đường đến hội trường">
+          <div class="section-header">
+            <span class="section-kicker">Chỉ đường trong khuôn viên</span>
+            <h2 class="section-title">Sơ đồ trường &amp; đường đến hội trường</h2>
+            <p class="section-desc">Chạm vào sơ đồ để phóng to và kéo xem chi tiết.</p>
+          </div>
+          <div class="panel-card campus-card">
+            <div class="washi-tape washi-tape--map" aria-hidden="true"></div>
+            <div class="campus-map" id="campus-map" role="button" tabindex="0" aria-label="Phóng to sơ đồ trường">
+              <img id="campus-map-img" src="assets/so-do-truong.jpg" alt="Sơ đồ trường" loading="lazy" />
+              <svg class="map-routes" id="campus-routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="campus-markers"></div>
+              <span class="campus-zoom-hint" aria-hidden="true">Phóng to</span>
+            </div>
+            <ol class="campus-steps" id="campus-steps"></ol>
+          </div>
+        </section>
+
+        <!-- BẢN ĐỒ, GỬI XE, LIÊN HỆ -->
+        <section class="section reveal" id="dia-diem" aria-label="Bản đồ chỉ đường, gửi xe và liên hệ">
+          <div class="section-header">
+            <span class="section-kicker">Địa điểm &amp; Hướng dẫn</span>
+            <h2 class="section-title">Bản đồ chỉ đường &amp; Liên hệ</h2>
+            <p class="section-desc">Trường Đại học Công nghệ Kỹ thuật TP.HCM — Cơ sở chính (TP. Thủ Đức)</p>
+          </div>
+
+          <div class="venue-grid">
+            <div class="panel-card">
+              <h3 class="panel-title">Bản đồ đến trường</h3>
+              <div class="venue-address-box">
+                <strong id="venue-name"></strong>
+                <span id="venue-address"></span>
+              </div>
+              <div class="map-frame-wrap"><iframe id="google-map-iframe" title="Bản đồ Trường Đại học Công nghệ Kỹ thuật TP.HCM" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+              <div class="map-actions">
+                <a id="btn-open-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><span>Mở Google Maps</span></a>
+                <button type="button" class="btn btn-secondary" id="btn-copy-address"><span>Sao chép địa chỉ</span></button>
+              </div>
+            </div>
+
+            <div class="side-stack">
+              <div class="panel-card">
+                <h3 class="panel-title">Hướng dẫn gửi xe &amp; Di chuyển</h3>
+                <ul class="tips-list" id="parking-tips-list"></ul>
+              </div>
+
+              <div class="panel-card contact-card">
+                <h3 class="panel-title">Liên hệ trực tiếp</h3>
+                <div class="contact-phone-box">
+                  <div>
+                    <span class="contact-phone-label">Điện thoại / Zalo của Trọng</span>
+                    <a href="tel:0865430129" class="contact-phone-number" id="contact-phone-link">0865 430 129</a>
+                  </div>
+                  <button type="button" class="btn-icon-copy" id="btn-copy-phone"><span>Sao chép</span></button>
+                </div>
+                <p class="contact-note" id="contact-note"></p>
+                <div class="contact-actions">
+                  <a href="tel:0865430129" class="btn btn-blue" id="btn-call-now"><span>Gọi ngay</span></a>
+                  <a href="https://zalo.me/0865430129" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="btn-zalo-now"><span>Nhắn Zalo</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer reveal">
+        <p class="footer-script">Cảm ơn bạn thật nhiều vì đã là một phần thanh xuân!</p>
+        <p class="footer-meta" id="footer-meta"></p>
+        <div class="footer-links">
+          <a href="#top">Lên đầu trang</a>
+          <button type="button" id="btn-footer-ics">Tải lịch hẹn (.ics)</button>
+        </div>
+      </footer>
+    </div>
+
+    <div class="map-lightbox" id="map-lightbox" role="dialog" aria-modal="true" aria-label="Sơ đồ trường phóng to" hidden>
+      <button type="button" class="map-lightbox-close" id="map-lightbox-close" aria-label="Đóng sơ đồ">&times;</button>
+      <div class="map-lightbox-scroll" id="map-lightbox-scroll"></div>
+    </div>
+
+    <button type="button" class="music-fab" id="music-fab" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false">
+      <span class="vinyl-disc" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+      </span>
+      <span class="music-info"><span class="music-title" id="music-title">Khúc Nhạc Thanh Xuân</span><span class="music-status" id="music-status">Nhấn để bật nhạc</span></span>
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="music.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
