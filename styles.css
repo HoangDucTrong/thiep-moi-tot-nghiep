@@ -1,0 +1,132 @@
+/* THIỆP MỜI TỐT NGHIỆP — Phong cách "Tấm vé" · đêm xanh, vàng hướng dương, đỏ san hô */
+:root {
+  --night: #101d42;
+  --night-2: #1b2d5e;
+  --sky: #9cc9ff;
+  --sun: #f5b83d;
+  --coral: #e8513f;
+  --paper: #fbf6ec;
+  --card: #fffdf8;
+  --ink: #18213a;
+  --muted: #5c6580;
+  --line: rgba(24, 33, 58, 0.14);
+  --display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --body: "Be Vietnam Pro", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--paper); line-height: 1.7; }
+img { max-width: 100%; display: block; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--coral); margin: 0 0 10px; }
+.eyebrow--light { color: var(--sun); }
+.muted { color: var(--muted); }
+.h2 { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.15; margin: 0 0 10px; }
+
+/* Nút */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; border: 0; font: 600 .95rem var(--body); text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-sun { background: var(--sun); color: var(--night); box-shadow: 0 6px 18px rgba(245, 184, 61, .35); }
+.btn-coral { background: var(--coral); color: #fff; }
+.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+.btn-ghost-dark { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+
+/* Tấm vé: phần chính + cuống vé, đường răng cưa */
+.ticket { display: grid; grid-template-columns: 1fr auto; background: var(--card); border-radius: 22px; position: relative; box-shadow: 0 24px 60px rgba(16, 29, 66, .18); }
+.ticket-main { padding: clamp(24px, 4vw, 44px); }
+.ticket-stub { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 28px; border-left: 2px dashed var(--line); position: relative; }
+.ticket-stub::before, .ticket-stub::after { content: ""; position: absolute; left: -14px; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); }
+.ticket-stub::before { top: -13px; } .ticket-stub::after { bottom: -13px; }
+
+/* Màn hình mở thiệp */
+.gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 20% 15%, var(--night-2), var(--night) 60%); transition: opacity .7s, visibility .7s; }
+.gate.is-hidden { opacity: 0; visibility: hidden; }
+.ticket--gate { width: min(760px, 100%); }
+.ticket--gate .ticket-stub { background: var(--night); border-radius: 0 22px 22px 0; border-left-color: rgba(255,255,255,.25); }
+.ticket--gate .ticket-stub::before, .ticket--gate .ticket-stub::after { background: var(--night); }
+.gate-name { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; margin: 0 0 12px; color: var(--night); }
+.gate-sub { color: var(--muted); margin: 0 0 14px; font-size: .95rem; }
+.gate-meta { display: inline-block; margin: 0; padding: 6px 14px; border-radius: 999px; background: #fff0cc; font-weight: 600; font-size: .9rem; }
+
+/* Hero */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--night); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,29,66,0) 30%, rgba(16,29,66,.75) 70%, var(--night) 100%); }
+.hero-content { position: relative; width: min(1080px, 100% - 40px); margin: 0 auto; padding-bottom: 12vh; }
+.hero-badge { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: var(--sun); color: var(--night); font-weight: 700; font-size: .82rem; }
+.hero-name { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 11vw, 8rem); line-height: .92; letter-spacing: -.04em; margin: 0 0 20px; text-wrap: balance; }
+.hero-major { display: grid; gap: 2px; font-size: 1rem; opacity: .92; }
+.hero-major strong { color: var(--sky); font-weight: 600; }
+.hero-caption { margin: 18px 0 0; font-family: "Dancing Script", cursive; font-size: 1.5rem; color: var(--sun); }
+.scroll-cue { position: absolute; right: 24px; bottom: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.5); color: #fff; text-decoration: none; }
+
+/* Vé thông tin chồng lên mép hero */
+#ve-moi { margin-top: -60px; position: relative; z-index: 2; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+.info-grid strong { display: block; font-family: var(--display); font-size: clamp(1.2rem, 2.6vw, 1.6rem); line-height: 1.25; }
+.span-2 { grid-column: span 2; }
+.span-2 strong { font-size: 1.05rem; font-family: var(--body); }
+.label { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); }
+
+/* Đếm ngược: dải đêm */
+.countdown { margin-top: 90px; padding: 70px 0; background: var(--night); color: #fff; text-align: center; }
+.cd-row { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 720px; margin: 10px auto 22px; }
+.cd-row div + div { border-left: 1px solid rgba(255,255,255,.15); }
+.cd-row b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 9vw, 5.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-row span { color: var(--sky); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+.cd-desc { color: rgba(255,255,255,.75); margin: 0; }
+.cd-status { margin: 10px 0 0; } .cd-status strong { color: var(--sun); }
+
+/* Thư */
+.letter { max-width: 680px; padding: 100px 0 40px; }
+.letter-greeting { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 24px; }
+.letter-body p { font-size: 1.08rem; margin: 0 0 16px; }
+.letter-body p:nth-child(3) { font-family: var(--display); font-weight: 500; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.35; color: var(--night); padding: 8px 0 8px 22px; border-left: 4px solid var(--sun); margin: 30px 0; }
+.letter-closing { margin: 28px 0 4px; color: var(--muted); }
+.letter-signature { font-family: "Dancing Script", cursive; font-size: 2.2rem; color: var(--coral); margin: 0; }
+
+/* Địa điểm */
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; padding: 70px 0; align-items: start; }
+.map { border-radius: 22px; overflow: hidden; min-height: 380px; box-shadow: 0 18px 40px rgba(16,29,66,.15); }
+.map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+.tips { list-style: none; padding: 0; margin: 10px 0 0; counter-reset: tip; }
+.tips li { counter-increment: tip; position: relative; padding: 14px 0 14px 48px; border-top: 1px solid var(--line); }
+.tips li::before { content: counter(tip); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--night); font-weight: 700; }
+.tips strong { display: block; } .tips p { margin: 2px 0 0; color: var(--muted); font-size: .94rem; }
+
+/* Liên hệ */
+.contact { background: linear-gradient(135deg, var(--night-2), var(--night)); color: #fff; border-radius: 28px; padding: clamp(32px, 6vw, 64px); margin-bottom: 70px; text-align: center; }
+.phone { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 7vw, 4rem); color: #fff; text-decoration: none; }
+.contact-note { max-width: 520px; margin: 8px auto 0; color: rgba(255,255,255,.75); }
+.contact .row-actions { justify-content: center; }
+
+/* Footer, nhạc, toast */
+.footer { text-align: center; padding: 30px 20px 120px; color: var(--muted); font-size: .9rem; }
+.footer-script { font-family: "Dancing Script", cursive; font-size: 2rem; color: var(--coral); margin: 0; }
+.link-btn { background: none; border: 0; color: var(--night); font: 600 .9rem var(--body); text-decoration: underline; cursor: pointer; }
+.music-fab { position: fixed; left: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; border: 0; background: var(--night); color: #fff; cursor: pointer; box-shadow: 0 10px 26px rgba(16,29,66,.35); text-align: left; }
+.disc { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--sun); color: var(--night); font-weight: 800; }
+.music-fab.is-playing .disc { animation: spin 3s linear infinite; }
+.music-text { display: grid; line-height: 1.25; } .music-text small { opacity: .7; font-size: .72rem; }
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 20px); opacity: 0; z-index: 120; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; transition: .3s; pointer-events: none; }
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+#confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 110; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Hiện dần khi cuộn */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .music-fab.is-playing .disc { animation: none; } }
+
+/* Điện thoại */
+@media (max-width: 760px) {
+  .ticket { grid-template-columns: 1fr; }
+  .ticket-stub { border-left: 0; border-top: 2px dashed var(--line); }
+  .ticket-stub::before, .ticket-stub::after { top: -14px; left: auto; bottom: auto; }
+  .ticket-stub::before { left: -13px; } .ticket-stub::after { right: -13px; }
+  .ticket--gate .ticket-stub { border-radius: 0 0 22px 22px; }
+  .info-grid { grid-template-columns: 1fr; } .span-2 { grid-column: auto; }
+  .split { grid-template-columns: 1fr; }
+  .cd-row b { font-size: 2.4rem; }
+}
